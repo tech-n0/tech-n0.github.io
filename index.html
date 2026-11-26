@@ -1,236 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="img/favicon.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Hemanth Raju is a VAPT Analyst focused on practical cybersecurity, security labs, and vulnerability assessment.">
+    <title>Hemanth Raju — Cybersecurity Portfolio</title>
+    <link rel="icon" type="image/webp" href="img/favicon.webp">
     <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Hemanth Raju home">tech-n0.</a>
+      <nav class="social-nav" aria-label="Social links">
+        <a class="social-link github" href="https://github.com/tech-n0" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.4 18.2 4.7 18.2 4.7c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2v3.3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        </a>
+        <a class="social-link medium" href="https://medium.com/@tech-n0" target="_blank" rel="noopener noreferrer" aria-label="Medium">M</a>
+      </nav>
+    </header>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-</head>
-<body>
-                                            <!-- ham-menu start -->
-        <nav class="nav_bar">
-            <div class="logo">
-                <h1>tech-n0</h1>
+    <main>
+      <section class="hero page-width" id="home" aria-labelledby="hero-title">
+        <div class="hero-art" aria-hidden="true">
+          <div class="portrait-card">
+            <svg class="portrait" viewBox="0 0 400 400" role="presentation">
+              <circle class="portrait-blush" cx="202" cy="252" r="112"/>
+              <path class="portrait-hair" d="M148 155c-3-31 11-55 32-61 8-20 30-22 44-7 19-9 40 4 39 25 18 13 14 38-1 50-8-7-14-17-17-29-21 14-50 17-73 7-6 6-14 11-24 15Z"/>
+              <ellipse class="portrait-face" cx="203" cy="164" rx="51" ry="61"/>
+              <path class="portrait-fringe" d="M151 151c7-51 32-76 70-68 29 6 46 27 47 62-14-6-27-19-34-34-11 20-34 34-65 38-6 1-12 2-18 2Z"/>
+              <path class="portrait-glasses" d="M157 164h91M164 164a17 17 0 1 0 34 0 17 17 0 0 0-34 0Zm42 0a17 17 0 1 0 34 0 17 17 0 0 0-34 0Z"/>
+              <path class="portrait-smile" d="M190 194c8 7 19 7 27 0"/>
+              <path class="portrait-body" d="M145 260c8-32 31-48 59-48s52 16 60 48v41H145Z"/>
+              <path class="portrait-laptop" d="M105 272h190l17 62H88Z"/>
+              <path class="portrait-laptop-line" d="M133 290h131m-123 15h112"/>
+              <path class="portrait-desk" d="M76 339h250"/>
+            </svg>
+          </div>
+          <span class="hero-star">✦</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> VAPT ANALYST · CYBERSECURITY</p>
+          <h1 id="hero-title"><span>Hemanthraju</span><span class="title-underline">.B</span></h1>
+          <p class="hero-description">I help teams find and fix security weaknesses, and build hands-on labs to keep learning how systems work.</p>
+          <div class="hero-actions">
+            <a class="button button-pink" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="button button-light" href="https://medium.com/@tech-n0" target="_blank" rel="noopener noreferrer">Read my writing <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note">Currently working as a VAPT Analyst at M2P Fintech.</p>
+        </div>
+      </section>
+
+      <section class="section page-width" id="achievements" aria-labelledby="achievements-title">
+        <div class="section-heading">
+          <span class="heading-icon" aria-hidden="true">✦</span>
+          <h2 id="achievements-title">Achievements</h2>
+        </div>
+        <article class="achievement-card pastel-purple">
+          <div class="achievement-copy">
+            <p class="handwritten">Learning by doing, backed by credentials.</p>
+            <h3>Security foundations, put into practice</h3>
+            <p>Certified in practical penetration testing and cybersecurity, with team finalist recognition at Smart India Hackathon 2022.</p>
+            <div class="tag-list">
+              <a class="tag tag-yellow" href="https://certs.ine.com/a1a6c715-30c0-4cdb-953c-3ae28699e4da" target="_blank" rel="noopener noreferrer">eJPT ↗</a>
+              <a class="tag" href="https://bit.ly/4it4UBv" target="_blank" rel="noopener noreferrer">CRTP ↗</a>
+              <a class="tag tag-green" href="https://www.credly.com/badges/316bafc4-e7a5-4d8f-90e0-0c67674a5a66/public_url" target="_blank" rel="noopener noreferrer">CompTIA Security+ ↗</a>
+              <a class="tag" href="https://alumniapi.mic.gov.in/api/certificates/7120/33543" target="_blank" rel="noopener noreferrer">SIH 2022 ↗</a>
             </div>
-            <div class="openMenu"></div>
-            <ul class="mainMenu">
-                <li class="active"><a href="#about">About</a></li>
-                <li><a href="#experience">Exp</a></li>
-                <li><a href="#certs">Certs</a></li>
-                <li><a href="#projects">Project</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <div class="closeMenu"></div>
-            </ul>
-        </nav>
-    <script src="./app.js" type="module"></script>
-                                                <!-- ham-menu end -->
+          </div>
+        </article>
+      </section>
 
-                                                <!-- first page start -->
-    <div class="container">
-    <span class="text1">I'm Hemanthraju</span>
-    <div id="container">
-       <div id="text"></div><div id="cursor"></div>
-    </div>
-    </div>
-    
-                                                    <!-- end of first page -->
-
-                                                    <!-- start of about page -->
-    <section id="about">
-        <div class="about">
-        <h2 class="head">About</h2>
-        <p>
-        Hello and welcome to my portfolio website!. I am BTech IT Cyber Security graduate with a passion for learning and discovering new ways to protect the security of systems and networks. I have earned my <span  id="tooltip"><b>eJPT</b><span id="tooltiptext">ID:79630724</span></a></span> certification from INE, <span id="tooltip"><b>CRTP</b><span id="tooltiptext">ID:ADLID8143</span></span> certification from Altered Security. <span id="tooltip"><b>Security+ SYO-701</b></span> certification from CompTIA.<br><br>
-                    
-        Apart from my studies and hobbies, I like to write<span id="blog"><b><a id="blog" href="https://medium.com/@tech-n0" target="_blank"> Blogs</a></b></span> about the concepts I learn. I actively attend security conferences. Our team was among the finalist in SIH 2022. These experiences have taught me valuable lessons and deep technical knownledge in modern world and have shaped me into the person I am today.<br><br>
-                    
-        I am currently working as a VAPT Analyst at M2P Fintech </p>
-    </div>
-    </section>
-                                            <!-- end of about -->
-
-                                            <!-- Start of Experience -->
-
-                                            <section id="experience">
-                                                <h2 class="head">Experience</h2>
-                                              
-                                                <!-- Row 1: Valeo -->
-                                                <div class="experience-row">
-                                                  <!-- Timeline (left) -->
-                                                  <div class="timeline-box">
-                                                    <div class="line"></div>
-                                                    <div class="dot"></div>
-                                                    <p>2024 - 2024<br>
-                                                        (10 Month)
-                                                    </p>
-                                                  </div>
-                                              
-                                                  <!-- Logo (center) -->
-                                                  <div class="logo-box">
-                                                    <a href="https://www.valeo.com/" target="_blank">
-                                                      <img src="img/valeo.webp" alt="Valeo Logo">
-                                                    </a>
-                                                  </div>
-                                              
-                                                  <!-- Content (right) -->
-                                                  <div class="details-box">
-                                                    <h3>Work</h3>
-                                                    <ul>
-                                                      <li> Internship</li>
-                                                      <li>Collaborated with a team of 4 to complete two static code analysis (SAST) projects in C programming.</li>
-                                                      <li>Automated 4 workspace processes using Google Apps Script.</li>
-                                                      <li>ISO21434</li>
-                                                    </ul>
-                                                  </div>
-                                                </div>
-                                              
-                                                <!-- Row 2: M2P -->
-                                                <div class="experience-row reverse">
-                                                  <!-- Content (left) -->
-                                                  <div class="details-box">
-                                                    <h3>Work</h3>
-                                                    <ul>
-                                                      <li>Currently working as a VAPT Analyst.</li>
-                                                      <li>Conduct vulnerability assessments and penetration testing on infrastructure.</li>
-                                                      <li>Collaborating with development & devops teams to remediate vulnerabilities and ensure security.</li>
-                                                      <li>Document findings and provide detailed reports.</li>
-                                                      <li>PCI-DSS, ISO27001</li>
-                                                    </ul>
-                                                  </div>
-                                              
-                                                  <!-- Logo (center) -->
-                                                  <div class="logo-box">
-                                                    <a href="https://m2pfintech.com/" target="_blank">
-                                                      <img src="img/m2p.png" alt="M2P Fintech Logo">
-                                                    </a>
-                                                  </div>
-                                              
-                                                  <!-- Timeline (right) -->
-                                                  <div class="timeline-box">
-                                                    <div class="line"></div>
-                                                    <div class="dot"></div>
-                                                    <p>2025 - Present</p>
-                                                  </div>
-                                                </div>
-                                              </section>
-                                              <!-- End of experience page -->
-                                            <!-- start of certificate page -->
-<section id="certs">
-    <h2 class="head">Certifications</h2>
-
-    <div class="row">
-        <div class="column order-1 order-lg-1">
-            <a href="https://certs.ine.com/a1a6c715-30c0-4cdb-953c-3ae28699e4da" target="_blank">
-                <img src="img/ejpt.webp">
-            </a>
+      <section class="section page-width" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <span class="heading-icon" aria-hidden="true">⌘</span>
+          <h2 id="projects-title">Featured projects</h2>
         </div>
-        <div class="column order-2 order-lg-2">
-            <p>INE Security's eJPT certification is tailored for entry-level penetration testers, validating their knowledge, skills, and capabilities for a junior penetration testing role. The exam encompasses key areas such as Assessment Methodologies, Host and Network Auditing, Host and Network Penetration Testing, and Web Application Penetration Testing.</p>
+        <div class="project-grid">
+          <article class="project-card pastel-blue">
+            <div class="card-topline"><span class="project-kicker">HOME LAB</span><span class="card-symbol" aria-hidden="true">01</span></div>
+            <h3>SOC Home Lab</h3>
+            <p>A hands-on monitoring lab built with ELK Stack, Fleet, pfSense, Snort, and OpenVPN.</p>
+            <div class="tag-list"><span class="tag">ELK Stack</span><span class="tag">Fleet</span><span class="tag">Snort</span></div>
+            <a class="card-link" href="https://medium.com/@tech-n0/c-6e4b2415bab2" target="_blank" rel="noopener noreferrer">Read the write-up <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card pastel-pink">
+            <div class="card-topline"><span class="project-kicker">WINDOWS LAB</span><span class="card-symbol" aria-hidden="true">02</span></div>
+            <h3>Windows Administration</h3>
+            <p>An Active Directory lab for practicing Windows and system administration fundamentals.</p>
+            <div class="tag-list"><span class="tag">Active Directory</span><span class="tag">Windows</span></div>
+            <a class="card-link" href="https://github.com/tech-n0/Windows" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card pastel-green">
+            <div class="card-topline"><span class="project-kicker">NETWORKING</span><span class="card-symbol" aria-hidden="true">03</span></div>
+            <h3>Networking Basics</h3>
+            <p>A practical networking lab exploring CCNA fundamentals with Cisco Packet Tracer.</p>
+            <div class="tag-list"><span class="tag">CCNA</span><span class="tag">Packet Tracer</span></div>
+            <a class="card-link" href="https://github.com/tech-n0/Networking" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
-    </div>
+      </section>
 
-    <div class="row flex-column-reverse flex-lg-row">
-        <div class="column order-1 order-lg-1">
-            <p>A certification holder has the skills to understand and assess security of an Active Directory environment. A certificate holder has demonstrated the understanding of AD security. He can identify and enumerate interesting information and execute variety of attack techniques like local and domain privilege escalation, persistence, trust abuse and antivirus evasion with minimal chances of detection.</p>
-        </div>
-        <div class="column order-2 order-lg-2">
-            <a href="https://bit.ly/4it4UBv" target="_blank">
-                <img src="img/crtp-logo.webp">
-            </a>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="column order-1 order-lg-1">
-            <a href="https://www.credly.com/badges/e7d67c7d-5697-47d2-86c6-fa1ab088bcba/public_url" target="_blank">
-                <img src="img/ibm.webp">
-            </a>
-        </div>
-        <div class="column order-2 order-lg-2">
-            <p>The badge earner has excellent knowledge on IT Systems & Application Security, Physical and Network Security and in the areas of Security Management practices. They can perform Intelligence Security and Compliance Analysis in real life requirements. The individual also has a thorough knowledge on Digital Forensics and on how to govern Information Security.</p>
-        </div>
-    </div>
-
-                                <!-- Sec+ -->
-    <div class="row flex-column-reverse flex-lg-row">
-        <div class="column order-1 order-lg-1">
-            <p>Earners of the CompTIA Security+ certification have the knowledge and skills necessary to perform core security functions required of any cybersecurity role. CompTIA Security+ professionals know how to identify and address potential threats, attacks and vulnerabilities and they have established techniques in risk management, risk mitigation, threat management and intrusion detection.</p>
-        </div>
-        <div class="column order-2 order-lg-2">
-            <a href="https://www.credly.com/badges/316bafc4-e7a5-4d8f-90e0-0c67674a5a66/public_url", target="_blank">
-                <img src="img/sec+.webp">
-            </a>
-        </div>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-</section>
-                                            <!-- end of certificate page -->
-
-                                            <!-- start of project page -->
-    <section class="sub-section-alternative" id="projects">
-     <h2 class="head">Projects</h2>
-        <div class="project-container">
-            <div class="project-card">
-                <img class="project-image" src="img/soc.webp" alt="project images"><br><br>
-                <h3>SOC Home Lab</h3>
-                <p class="subtext">Implemented a home SOC lab containing ELK Stack, Fleet, PfSense, Snort, OpenVPN</p>
-                <hr>
-                <p class="subtext"><a href="https://medium.com/@tech-n0/c-6e4b2415bab2" target="_blank">View Here</a></p>
+      <section class="section page-width" id="background" aria-label="Writing and background">
+        <div class="background-grid">
+          <article class="background-card writing-card">
+            <div class="section-heading">
+              <span class="heading-icon" aria-hidden="true">✎</span>
+              <h2>Publications &amp; writing</h2>
             </div>
-    
-            <div class="project-card">
-                <img class="project-image" src="img/windows.webp" alt="project images"><br><br>
-                <h3>Windows Administration</h3>
-                <p class="subtext">Created a Active Directory Lab to enhance system administrator skills</p>
-                <hr>
-                <p class="subtext"><a href="https://github.com/tech-n0/Windows" target="_blank">View Here</a></p>
+            <p class="handwritten">Notes from the learning process.</p>
+            <h3>Security write-ups &amp; blogs</h3>
+            <p>I share useful concepts and lab notes from the security topics I explore.</p>
+            <a class="button button-light" href="https://medium.com/@tech-n0" target="_blank" rel="noopener noreferrer">Find me on Medium <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="background-card education-card">
+            <div class="section-heading">
+              <span class="heading-icon" aria-hidden="true">⌂</span>
+              <h2>Education &amp; experience</h2>
             </div>
-    
-            <div class="project-card">
-                <img class="project-image" src="img/network.webp" alt="project images"><br><br>
-                <h3>Networking Basics</h3>
-                <p class="subtext">Designed a basic networking concepts from CCNA using packet tracer lab</p>
-                <hr>
-                <p class="subtext"><a href="https://github.com/tech-n0/Networking" target="_blank">View Here</a></p>
+            <div class="background-item">
+              <h3>B.Tech in Information Technology</h3>
+              <p>Cyber Security</p>
             </div>
-    
-            <div class="project-card">
-                <img class="project-image" src="img/fuzz.webp" alt="project images"><br><br>
-                <h3>Fuzz</h3>
-                <p class="subtext">Python Script which takes a wordlist as input and sends request to server and prints the response code</p>
-                <hr>
-                <p class="subtext"><a href="https://github.com/tech-n0/fuzz" target="_blank">View Here</a></p>
+            <div class="background-item">
+              <h3>VAPT Analyst</h3>
+              <p>M2P Fintech · Present</p>
             </div>
-    
+            <div class="background-item">
+              <h3>Internship</h3>
+              <p>Valeo · C static analysis and workflow automation</p>
+            </div>
+          </article>
         </div>
-    
-    </section>
-                                            <!-- end of project page -->
-                                            <!-- start of contact page -->
-    <footer id="contact">
-        <div class="footer-text">
-            <h3>Contact Me</h3>
-            <p class="copyright">&copy;TechNo</p>
+      </section>
+
+      <section class="section page-width" id="toolkit" aria-labelledby="toolkit-title">
+        <div class="section-heading">
+          <span class="heading-icon" aria-hidden="true">&lt;/&gt;</span>
+          <h2 id="toolkit-title">Technical arsenal</h2>
         </div>
-    
-        <div class="link">
-            <ul>
-                <li><a href="https://twitter.com/t3ch_no" target="_blank">Twitter</a></li>
-                <li><a href="https://github.com/tech-n0" target="_blank">Github</a></li>
-                <li><a href="https://medium.com/@tech-n0" target="_blank">Medium</a></li>
-            </ul>
+        <div class="toolkit-list">
+          <article class="toolkit-card">
+            <h3><span class="toolkit-dot"></span> Security practice</h3>
+            <div class="tag-list"><span class="tag">Vulnerability assessment</span><span class="tag">Penetration testing</span><span class="tag">SAST</span><span class="tag">Reporting</span></div>
+          </article>
+          <article class="toolkit-card">
+            <h3><span class="toolkit-dot"></span> Labs &amp; platforms</h3>
+            <div class="tag-list"><span class="tag">ELK Stack</span><span class="tag">Fleet</span><span class="tag">pfSense</span><span class="tag">Snort</span><span class="tag">OpenVPN</span><span class="tag">Active Directory</span></div>
+          </article>
         </div>
-    
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Hemanthraju</p>
     </footer>
-                                    <!-- end of contact page -->
-</body>
+  </body>
 </html>

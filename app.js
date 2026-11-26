@@ -1,62 +1,86 @@
+const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
 
-const mainMenu = document.querySelector('.mainMenu');
-const closeMenu = document.querySelector('.closeMenu');
-const openMenu = document.querySelector('.openMenu');
-const menu_items = document.querySelectorAll('nav .mainMenu li a');
+let audioContext;
 
+function playTone(context, type) {
+  const presets = {
+    hover: { waveform: "sine", start: 300, end: 150, duration: 0.12, volume: 0.035 },
+    click: { waveform: "sine", start: 400, end: 800, duration: 0.1, volume: 0.04 },
+  };
+  const preset = presets[type];
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  const now = context.currentTime;
+  const end = now + preset.duration;
 
-openMenu.addEventListener('click',show);
-closeMenu.addEventListener('click',close);
-
-// close menu when you click on a menu item 
-menu_items.forEach(item => {
-    item.addEventListener('click',function(){
-        close();
-    })
-})
-
-function show(){
-    mainMenu.style.display = 'flex';
-    mainMenu.style.top = '0';
-}
-function close(){
-    mainMenu.style.top = '-100%';
-}
-
-
-// Text typing effect
-const content = ["Scripter", "Security analyst", "Technical Blogger", "PC Gamer"];
-let part = 0, index = 0, interval;
-
-const element = document.querySelector("#text");
-const cursor = document.querySelector("#cursor");
-
-const type = () => {
-  const text = content[part].slice(0, ++index);
-  element.textContent = text;
-
-  if (text === content[part]) {
-    cursor.style.display = "none";
-    clearInterval(interval);
-    setTimeout(() => (interval = setInterval(erase, 50)), 1000);
+  oscillator.type = preset.waveform;
+  oscillator.frequency.setValueAtTime(preset.start, now);
+  if (preset.end) {
+    oscillator.frequency.exponentialRampToValueAtTime(preset.end, end);
   }
-};
 
-const erase = () => {
-  const text = content[part].slice(0, --index);
-  element.textContent = text;
+  gain.gain.setValueAtTime(preset.volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, end);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(now);
+  oscillator.stop(end);
+}
 
-  if (text === "") {
-    clearInterval(interval);
-    part = (part + 1) % content.length;
-    index = 0;
+function playSound(type) {
+  if (!AudioContextConstructor) return;
 
-    setTimeout(() => {
-      cursor.style.display = "inline-block";
-      interval = setInterval(type, 100);
-    }, 200);
+  try {
+    audioContext ??= new AudioContextConstructor();
+    if (audioContext.state === "suspended") {
+      audioContext.resume().then(() => {
+        if (audioContext?.state === "running") {
+          playTone(audioContext, type);
+        }
+      }).catch((error) => {
+        console.warn("Button sound could not be played.", error);
+      });
+      return;
+    }
+
+    if (audioContext.state === "running") {
+      playTone(audioContext, type);
+    }
+  } catch (error) {
+    console.warn("Button sound could not be played.", error);
   }
-};
+}
 
-interval = setInterval(type, 100);
-// end
+document
+  .querySelectorAll(".brand, .button, .social-link, .card-link, .tag[href]")
+  .forEach((target) => {
+    target.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && audioContext?.state === "running") {
+        playSound("hover");
+      }
+    });
+    target.addEventListener("click", () => playSound("click"));
+  });
+
+const revealTargets = document.querySelectorAll(
+  ".section-heading, .achievement-card, .project-card, .background-card, .toolkit-card",
+);
+
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealTargets.forEach((target) => {
+    target.classList.add("reveal-on-scroll");
+    revealObserver.observe(target);
+  });
+}
