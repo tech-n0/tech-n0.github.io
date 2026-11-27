@@ -50,6 +50,7 @@ body::after {
 body::before {
   top: 15%;
   left: 4%;
+  animation: doodle-float 8s ease-in-out infinite;
   content: "~";
 }
 
@@ -57,6 +58,7 @@ body::after {
   right: 4%;
   bottom: 24%;
   color: #f3c9d8;
+  animation: doodle-float 9s ease-in-out -3s infinite;
   content: "\2661";
 }
 
@@ -164,6 +166,33 @@ a:focus-visible {
   justify-self: center;
 }
 
+.hero-art::before,
+.hero-art::after {
+  position: absolute;
+  z-index: 2;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.hero-art::before {
+  top: 14%;
+  left: -20px;
+  color: var(--green);
+  content: "\273f";
+  font-size: 2rem;
+  animation: doodle-float 5s ease-in-out infinite;
+}
+
+.hero-art::after {
+  right: -18px;
+  bottom: 12%;
+  color: var(--pink);
+  content: "\2661";
+  font-size: 2.4rem;
+  -webkit-text-stroke: 1px var(--line);
+  animation: star-float 4.8s ease-in-out -1.5s infinite;
+}
+
 .portrait-card {
   position: relative;
   display: grid;
@@ -175,6 +204,7 @@ a:focus-visible {
     var(--white);
   box-shadow: 10px 11px 0 var(--yellow), 15px 16px 0 var(--line);
   transform: rotate(-3deg);
+  animation: portrait-float 6s ease-in-out infinite;
 }
 
 .portrait {
@@ -242,6 +272,7 @@ a:focus-visible {
   font-size: 3.3rem;
   -webkit-text-stroke: 2px var(--line);
   transform: rotate(12deg);
+  animation: star-float 3.6s ease-in-out infinite;
 }
 
 .hero-copy {
@@ -261,6 +292,7 @@ a:focus-visible {
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+  animation: pill-float 5.5s ease-in-out -1.5s infinite;
 }
 
 .eyebrow-dot,
@@ -269,6 +301,10 @@ a:focus-visible {
   height: 8px;
   border-radius: 50%;
   background: var(--ink);
+}
+
+.eyebrow-dot {
+  animation: dot-pulse 2.8s ease-in-out infinite;
 }
 
 h1,
@@ -375,6 +411,11 @@ h1 span {
   box-shadow: 3px 3px 0 var(--line);
   font-size: 1rem;
   font-weight: 800;
+  animation: icon-float 5s ease-in-out infinite;
+}
+
+.background-card .heading-icon {
+  animation-delay: -2.2s;
 }
 
 .achievement-card,
@@ -390,6 +431,7 @@ h1 span {
   position: relative;
   min-height: 260px;
   padding: clamp(24px, 4vw, 42px);
+  animation: card-float 8.5s ease-in-out -2s infinite;
 }
 
 .pastel-purple {
@@ -458,9 +500,19 @@ h1 span {
   align-items: flex-start;
   padding: 22px;
   transition: transform 180ms ease, box-shadow 180ms ease;
+  animation: card-float 8s ease-in-out infinite;
+}
+
+.project-card:nth-child(2) {
+  animation-delay: -2.5s;
+}
+
+.project-card:nth-child(3) {
+  animation-delay: -5s;
 }
 
 .project-card:hover {
+  animation-play-state: paused;
   transform: translateY(-4px) rotate(-0.4deg);
   box-shadow: 9px 12px 0 var(--line);
 }
@@ -518,6 +570,13 @@ h1 span {
   align-items: center;
   gap: 8px;
   margin-top: 20px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.project-note {
+  margin: 20px 0 0;
+  color: var(--muted);
   font-size: 0.88rem;
   font-weight: 800;
 }
@@ -592,6 +651,7 @@ h1 span {
 
 .toolkit-list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -630,6 +690,83 @@ h1 span {
 
 .site-footer p {
   margin: 0;
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(-1.5deg);
+  }
+}
+
+@keyframes star-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(18deg);
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes doodle-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes pill-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes icon-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
 }
 
 .reveal-on-scroll {
@@ -767,7 +904,8 @@ h1 span {
   }
 
   .project-grid,
-  .background-grid {
+  .background-grid,
+  .toolkit-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
@@ -798,6 +936,7 @@ h1 span {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 
   .reveal-on-scroll {
